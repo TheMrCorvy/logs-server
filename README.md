@@ -4,7 +4,7 @@ A self-hosted logging and metrics stack designed to aggregate, store, and visual
 
 ## Services Included
 
-**[logs-server](file:///C:/Users/gonza/OneDrive/Desktop/localhost/logs-server/logs-server)** (Grafana + Loki + Promtail):
+**Logging Stack** (Grafana + Loki + Promtail):
 
 - **Grafana**: Web interface to query and visualize logs.
 - **Loki**: Log database.
@@ -12,9 +12,7 @@ A self-hosted logging and metrics stack designed to aggregate, store, and visual
 
 ---
 
-## Getting Started: Serving the Repository
-
-This repository contains two monitoring stacks. You can serve either or both depending on your needs.
+## Getting Started
 
 ### Prerequisites
 
@@ -22,19 +20,11 @@ Make sure you have [Docker](https://docs.docker.com/get-docker/) and [Docker Com
 
 ---
 
-### Serving the Logging Stack (Grafana + Loki + Promtail)
+### Serving the Stack (Grafana + Loki + Promtail)
 
 Use this stack to aggregate, store, and visualize application logs.
 
-#### Step 1: Navigate to the Logging Directory
-
-From the root of the repository, navigate to the `logs-server` directory:
-
-```bash
-cd logs-server
-```
-
-#### Step 2: Configure Environment Variables
+#### Step 1: Configure Environment Variables
 
 1. Copy the environment variables template:
    ```bash
@@ -50,7 +40,7 @@ cd logs-server
    # HOST_LOGS_DIR=/var/log/apps
    ```
 
-#### Step 3: Launch the Stack
+#### Step 2: Launch the Stack
 
 Start the containers in detached (background) mode:
 
@@ -58,7 +48,7 @@ Start the containers in detached (background) mode:
 docker compose up -d
 ```
 
-#### Step 4: Verify Status
+#### Step 3: Verify Status
 
 Verify that all containers (`grafana`, `grafana-loki`, `promtail`) are running successfully:
 
