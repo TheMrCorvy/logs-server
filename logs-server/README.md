@@ -18,7 +18,7 @@ This is a self-hosted logging stack that runs:
    docker compose up -d
    ```
 3. Configure Grafana to connect to Loki:
-   - Inside Grafana (accessed locally at `http://localhost:3000`), add a new Data Source.
+   - Inside Grafana (accessed locally at `http://localhost:3050`), add a new Data Source.
    - Choose **Loki**.
    - Set the URL to `http://loki:3100`.
    - Save and test!

@@ -4,12 +4,11 @@ A self-hosted logging and metrics stack designed to aggregate, store, and visual
 
 ## Services Included
 
-1. **[grafana-loki-nginx](file:///C:/Users/gonza/OneDrive/Desktop/localhost/logs-server/grafana-loki-nginx)** (Grafana + Loki + Promtail):
-   - **Grafana**: Web interface to query and visualize logs.
-   - **Loki**: Log database.
-   - **Promtail**: Scrapes container stdout and centralized application files.
-2. **[grafana-prometheus](file:///C:/Users/gonza/OneDrive/Desktop/localhost/logs-server/grafana-prometheus)** (Grafana + Prometheus):
-   - Used for application and host metrics monitoring.
+**[logs-server](file:///C:/Users/gonza/OneDrive/Desktop/localhost/logs-server/logs-server)** (Grafana + Loki + Promtail):
+
+- **Grafana**: Web interface to query and visualize logs.
+- **Loki**: Log database.
+- **Promtail**: Scrapes container stdout and centralized application files.
 
 ---
 
@@ -23,16 +22,16 @@ Make sure you have [Docker](https://docs.docker.com/get-docker/) and [Docker Com
 
 ---
 
-### Option A: Serving the Logging Stack (Grafana + Loki + Promtail)
+### Serving the Logging Stack (Grafana + Loki + Promtail)
 
 Use this stack to aggregate, store, and visualize application logs.
 
 #### Step 1: Navigate to the Logging Directory
 
-From the root of the repository, navigate to the `grafana-loki-nginx` directory:
+From the root of the repository, navigate to the `logs-server` directory:
 
 ```bash
-cd grafana-loki-nginx
+cd logs-server
 ```
 
 #### Step 2: Configure Environment Variables
@@ -42,6 +41,7 @@ cd grafana-loki-nginx
    cp .env.example .env
    ```
 2. Open the newly created `.env` file and configure the centralized logs directory to point to the directory on your host machine where your applications write their log files:
+
    ```env
    # On Windows (use forward slashes for Docker compatibility):
    HOST_LOGS_DIR=C:/Users/gonza/OneDrive/Desktop/localhost/logs
@@ -74,8 +74,7 @@ Once served, you can access the dashboards via the following URLs:
 
 | Service        | Local URL                                      | Description                                         |
 | :------------- | :--------------------------------------------- | :-------------------------------------------------- |
-| **Grafana**    | [http://localhost:3000](http://localhost:3000) | Visualizes your logs and metrics                    |
-| **Prometheus** | [http://localhost:9090](http://localhost:9090) | Prometheus metrics dashboard and expression browser |
+| **Grafana**    | [http://localhost:3050](http://localhost:3050) | Visualizes your logs and metrics                    |
 | **Loki**       | [http://localhost:3100](http://localhost:3100) | Loki log aggregator API endpoint                    |
 
 ---
@@ -98,7 +97,7 @@ Promtail will automatically monitor `C:/Users/gonza/OneDrive/Desktop/localhost/l
 
 ## Visualizing Logs in Grafana
 
-1. Open Grafana at `http://localhost:3000`.
+1. Open Grafana at `http://localhost:3050`.
 2. Go to **Connections -> Data sources -> Add data source**.
 3. Choose **Loki**.
 4. Set the URL to: `http://loki:3100`.
