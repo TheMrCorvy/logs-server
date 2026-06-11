@@ -31,19 +31,6 @@ services:
       - ${HOST_LOGS_DIR:-./logs/apps}:/var/log/apps:ro
     command: -config.file=/etc/promtail/config.yml
 
-  newt:
-    image: fosrl/newt:latest
-    container_name: newt
-    restart: unless-stopped
-    environment:
-      - PANGOLIN_ENDPOINT=${PANGOLIN_ENDPOINT}
-      - NEWT_ID=${NEWT_ID}
-      - NEWT_SECRET=${NEWT_SECRET}
-    volumes:
-      - /var/run/docker.sock:/var/run/docker.sock:ro
-    depends_on:
-      - grafana
-      - loki
 
 volumes:
   grafana_data: {}
