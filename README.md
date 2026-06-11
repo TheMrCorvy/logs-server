@@ -4,60 +4,68 @@ A self-hosted logging and metrics stack designed to aggregate, store, and visual
 
 ## Services Included
 
-1. **[grafana-loki-nginx](file:///C:/Users/gonza/OneDrive/Desktop/localhost/logs-server/grafana-loki-nginx)** (Grafana + Loki + Promtail + Newt):
-   - **Grafana**: Web interface to query and visualize logs.
-   - **Loki**: Log database.
-   - **Promtail**: Scrapes container stdout and centralized application files.
-   - **Newt**: The client tunnel linking Grafana to your **Pangolin** zero-trust gateway.
-2. **[grafana-prometheus](file:///C:/Users/gonza/OneDrive/Desktop/localhost/logs-server/grafana-prometheus)** (Grafana + Prometheus):
-   - Used for application and host metrics monitoring.
+**Logging Stack** (Grafana + Loki + Promtail):
+
+- **Grafana**: Web interface to query and visualize logs.
+- **Loki**: Log database.
+- **Promtail**: Scrapes container stdout and centralized application files.
 
 ---
 
-## Getting Started: Log Server Setup
+## Getting Started
 
-Follow these steps to clone, configure, and start the logs stack:
+### Prerequisites
 
-### Step 1: Clone the Repository
-Clone the repository to your server or local machine:
-```bash
-git clone https://github.com/TheMrCorvy/logs-server.git
-cd logs-server
-```
+Make sure you have [Docker](https://docs.docker.com/get-docker/) and [Docker Compose](https://docs.docker.com/compose/install/) installed and running on your system.
 
-### Step 2: Configure Environment Variables
-1. Navigate to the logging directory:
-   ```bash
-   cd grafana-loki-nginx
-   ```
-2. Copy the template environment file:
+---
+
+### Serving the Stack (Grafana + Loki + Promtail)
+
+Use this stack to aggregate, store, and visualize application logs.
+
+#### Step 1: Configure Environment Variables
+
+1. Copy the environment variables template:
    ```bash
    cp .env.example .env
    ```
-3. Open `.env` and fill in the parameters:
-   ```env
-   # Pangolin Tunnel Configuration (For remote web access)
-   PANGOLIN_ENDPOINT=https://your-pangolin-domain.com
-   NEWT_ID=your-newt-site-id
-   NEWT_SECRET=your-newt-site-secret
+2. Open the newly created `.env` file and configure the centralized logs directory to point to the directory on your host machine where your applications write their log files:
 
-   # Centralized directory on the host where apps write their logs
-   # On Windows (dev), point to your local localhost/logs directory:
+   ```env
+   # On Windows (use forward slashes for Docker compatibility):
    HOST_LOGS_DIR=C:/Users/gonza/OneDrive/Desktop/localhost/logs
-   
-   # On Ubuntu (prod), point to a system-wide logs path:
+
+   # On Linux / macOS:
    # HOST_LOGS_DIR=/var/log/apps
    ```
 
-### Step 3: Launch the Logs Server
-Run the services in the background using Docker Compose:
+#### Step 2: Launch the Stack
+
+Start the containers in detached (background) mode:
+
 ```bash
-docker-compose up -d
+docker compose up -d
 ```
-To verify the containers are running:
+
+#### Step 3: Verify Status
+
+Verify that all containers (`grafana`, `grafana-loki`, `promtail`) are running successfully:
+
 ```bash
-docker-compose ps
+docker compose ps
 ```
+
+---
+
+### Accessing the Web Interfaces
+
+Once served, you can access the dashboards via the following URLs:
+
+| Service        | Local URL                                      | Description                                         |
+| :------------- | :--------------------------------------------- | :-------------------------------------------------- |
+| **Grafana**    | [http://localhost:3050](http://localhost:3050) | Visualizes your logs and metrics                    |
+| **Loki**       | [http://localhost:3100](http://localhost:3100) | Loki log aggregator API endpoint                    |
 
 ---
 
@@ -66,6 +74,7 @@ docker-compose ps
 To ship logs to this server, your applications should write structured JSON logs (using a library like **Pino**) to the directory defined in `HOST_LOGS_DIR`.
 
 ### Example App Config:
+
 Inside each of your individual application `.env` files, point `LOG_FILE_PATH` to the shared directory, naming the file uniquely:
 
 ```env
@@ -78,7 +87,7 @@ Promtail will automatically monitor `C:/Users/gonza/OneDrive/Desktop/localhost/l
 
 ## Visualizing Logs in Grafana
 
-1. Open Grafana (securely exposed via your **Pangolin** domain, or locally at `http://localhost:3000`).
+1. Open Grafana at `http://localhost:3050`.
 2. Go to **Connections -> Data sources -> Add data source**.
 3. Choose **Loki**.
 4. Set the URL to: `http://loki:3100`.
